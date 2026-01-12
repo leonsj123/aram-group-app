@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>அறம் நண்பர்கள் குழு - மொபைல் பயன்பாடு</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>அறம் நண்பர்கள் குழு</h1>
+                <p class="subtitle">நிதி மேலாண்மை பயன்பாடு</p>
+            </div>
+            <div class="user-profile">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>30</h3>
+                <p>உறுப்பினர்கள்</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-rupee-sign"></i>
+                <h3 id="total-deposit">1,50,000</h3>
+                <p>மொத்த வைப்பு</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3 id="active-loans">12</h3>
+                <p>செயலில் கடன்</p>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav">
+            <button class="nav-btn active" data-tab="members">
+                <i class="fas fa-user-friends"></i>
+                <span>உறுப்பினர்கள்</span>
+            </button>
+            <button class="nav-btn" data-tab="monthly">
+                <i class="fas fa-calendar-alt"></i>
+                <span>மாதாந்திரம்</span>
+            </button>
+            <button class="nav-btn" data-tab="loans">
+                <i class="fas fa-hand-holding-usd"></i>
+                <span>கடன் மேலாண்மை</span>
+            </button>
+            <button class="nav-btn" data-tab="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>அறிக்கைகள்</span>
+            </button>
+        </nav>
+
+        <!-- Content Sections -->
+        <main class="content-area">
+            <!-- Members Section -->
+            <section id="members-section" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> உறுப்பினர்கள் பட்டியல்</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="member-search" placeholder="உறுப்பினரைத் தேடு...">
+                    </div>
+                </div>
+                <div class="members-list" id="members-list">
+                    <!-- Members will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Monthly Contributions Section -->
+            <section id="monthly-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> மாதாந்திர சந்தா</h2>
+                    <select id="month-selector">
+                        <option value="all">அனைத்து மாதங்கள்</option>
+                        <option value="jan">ஜனவரி</option>
+                        <option value="feb">பிப்ரவரி</option>
+                        <!-- More months -->
+                    </select>
+                </div>
+                <div class="monthly-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>வ.எண்</th>
+                                <th>பெயர்</th>
+                                <th>சந்தா</th>
+                                <th>நிலுவை</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monthly-data">
+                            <!-- Monthly data loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Loans Section -->
+            <section id="loans-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-hand-holding-usd"></i> கடன் விவரங்கள்</h2>
+                    <button class="btn-add" id="add-loan-btn">
+                        <i class="fas fa-plus"></i> கடன் சேர்
+                    </button>
+                </div>
+                <div class="loans-list" id="loans-list">
+                    <!-- Loans loaded here -->
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> அறிக்கைகள்</h2>
+                </div>
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3><i class="fas fa-chart-line"></i> வருமான வரைபடம்</h3>
+                        <canvas id="income-chart"></canvas>
+                    </div>
+                    <div class="report-card">
+                        <h3><i class="fas fa-money-bill-wave"></i> மொத்த பணப்பாய்வு</h3>
+                        <div class="cashflow-summary">
+                            <div class="cashflow-item">
+                                <span>மொத்த வைப்பு:</span>
+                                <span class="amount positive">₹1,50,000</span>
+                            </div>
+                            <div class="cashflow-item">
+                                <span>மொத்த கடன்:</span>
+                                <span class="amount negative">₹12,30,000</span>
+                            </div>
+                            <div class="cashflow-item">
+                                <span>நிகர நிலுவை:</span>
+                                <span class="amount positive">₹3,45,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="bottom-nav-btn">
+                <i class="fas fa-home"></i>
+                <span>முகப்பு</span>
+            </button>
+            <button class="bottom-nav-btn">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>பட்டியல்</span>
+            </button>
+            <button class="bottom-nav-btn add-btn">
+                <i class="fas fa-plus-circle"></i>
+                <span>புதியது</span>
+            </button>
+            <button class="bottom-nav-btn">
+                <i class="fas fa-bell"></i>
+                                <span>அறிவிப்புகள்</span>
+            </button>
+            <button class="bottom-nav-btn">
+                <i class="fas fa-cog"></i>
+                <span>அமைப்புகள்</span>
+            </button>
+        </nav>
+
+        <!-- Member Detail Modal -->
+        <div id="member-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-member-name">உறுப்பினர் விவரங்கள்</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="member-detail-grid">
+                        <div class="detail-item">
+                            <label>அடையாள எண்:</label>
+                            <span id="detail-id">1</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>வைப்பு தொகை:</label>
+                            <span id="detail-deposit">₹5,000</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>மாதாந்திர சந்தா:</label>
+                            <span id="detail-monthly">₹1,000</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>கடன் நிலுவை:</label>
+                            <span id="detail-loan">₹50,000</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>வட்டி:</label>
+                            <span id="detail-interest">₹750</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>மொத்த செலுத்த வேண்டியது:</label>
+                            <span id="detail-total" class="highlight">₹6,750</span>
+                        </div>
+                    </div>
+                    <div class="payment-history">
+                        <h4>கட்டண வரலாறு</h4>
+                        <div id="payment-list">
+                            <!-- Payment history loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Payment Modal -->
+        <div id="payment-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>கட்டணம் சேர்</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label>உறுப்பினர்:</label>
+                            <select id="payment-member" required>
+                                <!-- Options loaded dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>கட்டண வகை:</label>
+                            <select id="payment-type" required>
+                                <option value="monthly">மாதாந்திர சந்தா</option>
+                                <option value="loan_emi">கடன் தவணை</option>
+                                <option value="deposit">வைப்பு தொகை</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>தொகை (₹):</label>
+                            <input type="number" id="payment-amount" required>
+                        </div>
+                        <div class="form-group">
+                            <label>தேதி:</label>
+                            <input type="date" id="payment-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>குறிப்பு:</label>
+                            <textarea id="payment-notes" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-save"></i> கட்டணத்தை சேமிக்கவும்
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+/* Tamil Font and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans Tamil', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    direction: rtl;
+}
+
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    position: relative;
+    min-height: 90vh;
+}
+
+/* Header Styles */
+.app-header {
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.header-content h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.user-profile {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 1.8rem;
+    color: white;
+}
+
+/* Stats Dashboard */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 15px;
+    background: #f8f9fa;
+}
+
+.stat-card {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card i {
+    font-size: 1.5rem;
+    color: #4e54c8;
+    margin-bottom: 10px;
+}
+
+.stat-card h3 {
+    font-size: 1.3rem;
+    color: #333;
+    margin: 5px 0;
+}
+
+.stat-card p {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Navigation */
+.main-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    padding: 10px;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    padding: 12px 5px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #666;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn i {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.nav-btn.active {
+    background: #4e54c8;
+    color: white;
+    box-shadow: 0 5px 15px rgba(78, 84, 200, 0.3);
+}
+
+.nav-btn:hover:not(.active) {
+    background: #f0f0f0;
+}
+
+/* Content Sections */
+.content-section {
+    display: none;
+    padding: 20px;
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.section-header h2 {
+    font-size: 1.2rem;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #f5f5f5;
+    border-radius: 25px;
+    padding: 8px 15px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.search-box i {
+    color: #666;
+    margin-left: 10px;
+}
+
+.search-box input {
+    border: none;
+    background: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+}
+
+/* Members List */
+.members-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.member-card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 5px solid #4e54c8;
+}
+
+.member-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.member-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-left: 15px;
+}
+
+.member-info {
+    flex: 1;
+}
+
+.member-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.member-details {
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Tables */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.data-table th {
+    background: #4e54c8;
+    color: white;
+    padding: 12px;
+    text-align: right;
+    font-weight: 500;
+}
+
+.data-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: right;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tr:hover {
+    background: #f9f9f9;
+}
+
+/* Loans List */
+.loans-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.loan-card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    border-right: 5px solid #ff6b6b;
+}
+
+.loan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.loan-amount {
+    font-weight: bold;
+    color: #ff6b6b;
+    font-size: 1.1rem;
+}
+
+.loan-status {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.status-active {
+    background: #ffebee;
+    color: #ff6b6b;
+}
+
+.status-completed {
+    background: #e8f5e9;
+    color: #4caf50;
+}
+
+.loan-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Reports */
+.reports-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.report-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.report-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 1rem;
+}
+
+.cashflow-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cashflow-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.amount {
+    font-weight: bold;
+}
+
+.positive {
+    color: #4caf50;
+}
+
+.negative {
+    color: #ff6b6b;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 10px;
+    border-top: 1px solid #eee;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.bottom-nav-btn {
+    background: none;
+    border: none;
+    padding: 8px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #666;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.bottom-nav-btn i {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.bottom-nav-btn:hover {
+    color: #4e54c8;
+}
+
+.bottom-nav-btn.add-btn {
+    position: relative;
+    top: -15px;
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    color: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    justify-content: center;
+}
+
+.bottom-nav-btn.add-btn i {
+    font-size: 1.5rem;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: white;
+    border-radius: 20px 20px 0 0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #333;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.btn-add, .btn-submit {
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-add:hover, .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(78, 84, 200, 0.3);
+}
+
+/* Member Detail Grid */
+.member-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.detail-item {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.detail-item label {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.detail-item span {
+    font-weight: 600;
+    color: #333;
+}
+
+.highlight {
+    color: #4e54c8 !important;
+    font-size: 1.1rem;
+}
+
+/* Payment History */
+.payment-history {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.payment-history h4 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .app-container {
+        border-radius: 20px;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .member-detail-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4e54c8;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #3a3f9c;
+// Sample data from Excel analysis
+const sampleData = {
+    members: [
+        { id: 1, name: "அலெக்சாண்டர். A", deposit: 5000, monthly: 1000, loan: 0, interest: 0, total: 1000 },
+        { id: 2, name: "ஆரோக்கியசாமி. M", deposit: 5000, monthly: 1000, loan: 60000, interest: 900, total: 1900 },
+        { id: 3, name: "ஆறுமுகம். S (ஆடியோஸ்)", deposit: 5000, monthly: 1000, loan: 50000, interest: 750, total: 6750 },
+        { id: 4, name: "ஆறுமுகம். SP", deposit: 5000, monthly: 1000, loan: 30000, interest: 450, total: 2450 },
+        { id: 5, name: "ஆனந்தராஜ். A", deposit: 5000, monthly: 1000, loan: 0, interest: 0, total: 1000 },
+        { id: 6, name: "சகாய அமலன். C", deposit: 5000, monthly: 1000, loan: 0, interest: 0, total: 1000 },
+        { id: 7, name: "சரவணன். S", deposit: 5000, monthly: 1000, loan: 80000, interest: 1200, total: 10200 },
+        { id: 8, name: "சார்லஸ். S", deposit: 5000, monthly: 1000, loan: 70000, interest: 1050, total: 9050 },
+        { id: 9, name: "சூசை பிரபு. S", deposit: 5000, monthly: 1000, loan: 50000, interest: 750, total: 6750 },
+        { id: 10, name: "சேசுராஜ். A", deposit: 5000, monthly: 1000, loan: 0, interest: 0, total: 1000 }
+    ],
+    
+    monthlyData: {
+        jan: [
+            { id: 1, name: "அலெக்சாண்டர். A", subscription: 1000, due: 0, paid: true },
+            { id: 2, name: "ஆரோக்கியசாமி. M", subscription: 1000, due: 0, paid: true },
+            // ... more members
+        ],
+        feb: [
+            // February data
+        ]
+    },
+    
+    loans: [
+        { id: 1, memberId: 3, amount: 50000, interest: 1.5, duration: 10, balance: 25000, status: "active", due: "5th" },
+        { id: 2, memberId: 9, amount: 50000, interest: 1.5, duration: 10, balance: 15000, status: "active", due: "7th" },
+        { id: 3, memberId: 7, amount: 80000, interest: 1.5, duration: 10, balance: 56000, status: "active", due: "2ed" }
+    ],
+    
+    payments: [
+        { id: 1, memberId: 1, type: "monthly", amount: 1000, date: "2024-03-15", notes: "March Subscription" },
+        { id: 2, memberId: 3, type: "loan_emi", amount: 6750, date: "2024-03-15", notes: "Loan EMI with interest" }
+    ]
+};
+
+// Initialize the application
+document.addEventListener('DOMContentLoaded', function() {
+    initializeApp();
+    setupEventListeners();
+    loadMembers();
+    setupChart();
+});
+
+// Initialize App
+function initializeApp() {
+    // Set current date for forms
+    document.getElementById('payment-date').valueAsDate = new Date();
+    
+    // Populate member dropdown
+    const memberSelect = document.getElementById('payment-member');
+    sampleData.members.forEach(member => {
+        const option = document.createElement('option');
+        option.value = member.id;
+        option.textContent = `${member.id}. ${member.name}`;
+        memberSelect.appendChild(option);
+    });
+}
+
+// Event Listeners
+function setupEventListeners() {
+    // Tab Navigation
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tab = this.dataset.tab;
+            
+            // Update active tab
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Show correct section
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${tab}-section`).classList.add('active');
+        });
+    });
+    
+    // Member Search
+    document.getElementById('member-search').addEventListener('input', function(e) {
+        filterMembers(e.target.value);
+    });
+    
+    // Modal Controls
+    document.querySelectorAll('.close-modal').forEach(btn => {
+        btn.addEventListener('click', function() {
+            closeAllModals();
+        });
+    });
+    
+    // Payment Form
+    document.getElementById('payment-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        addPayment();
+    });
+    
+    // Add Loan Button
+    document.getElementById('add-loan-btn').addEventListener('click', function() {
+        alert('கடன் சேர்ப்பு பக்கம் விரைவில் கிடைக்கும்!');
+    });
+    
+    // Month Selector
+    document.getElementById('month-selector').addEventListener('change', function(e) {
+        loadMonthlyData(e.target.value);
+    });
+    
+    // Close modal on outside click
+    window.addEventListener('click', function(e) {
+        if (e.target.classList.contains('modal')) {
+            closeAllModals();
+        }
+    });
+}
+
+// Load Members
+function loadMembers() {
+    const membersList = document.getElementById('members-list');
+    membersList.innerHTML = '';
+    
+    sampleData.members.forEach(member => {
+        const memberCard = createMemberCard(member);
+        membersList.appendChild(memberCard);
+    });
+}
+
+// Create Member Card
+function createMemberCard(member) {
+    const card = document.createElement('div');
+    card.className = 'member-card';
+    card.dataset.id = member.id;
+    
+    // Get first letter for avatar
+    const firstLetter = member.name.charAt(0);
+    
+    // Check if has loan
+    const hasLoan = member.loan > 0;
+    
+    card.innerHTML = `
+        <div class="member-avatar">${firstLetter}</div>
+        <div class="member-info">
+            <div class="member-name">${member.id}. ${member.name}</div>
+            <div class="member-details">
+                <span><i class="fas fa-rupee-sign"></i> வைப்பு: ${member.deposit}</span>
+                <span><i class="fas fa-calendar-alt"></i> சந்தா: ${member.monthly}</span>
+                ${hasLoan ? `<span class="loan-indicator"><i class="fas fa-hand-holding-usd"></i> கடன்: ₹${member.loan}</span>` : ''}
+            </div>
+        </div>
+        <div class="member-actions">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+    `;
+    
+    card.addEventListener('click', function() {
+        showMemberDetails(member.id);
+    });
+    
+    return card;
+}
+
+// Filter Members
+function filterMembers(searchTerm) {
+    const cards = document.querySelectorAll('.member-card');
+    const term = searchTerm.toLowerCase();
+    
+    cards.forEach(card => {
+        const name = card.querySelector('.member-name').textContent.toLowerCase();
+        card.style.display = name.includes(term) ? 'flex' : 'none';
+    });
+}
+
+// Show Member Details
+function showMemberDetails(memberId) {
+    const member = sampleData.members.find(m => m.id === memberId);
+    if (!member) return;
+    
+    // Update modal content
+    document.getElementById('modal-member-name').textContent = `${member.id}. ${member.name}`;
+    document.getElementById('detail-id').textContent = member.id;
+    document.getElementById('detail-deposit').textContent = `₹${member.deposit}`;
+    document.getElementById('detail-monthly').textContent = `₹${member.monthly}`;
+    document.getElementById('detail-loan').textContent = `₹${member.loan}`;
+    document.getElementById('detail-interest').textContent = `₹${member.interest}`;
+    document.getElementById('detail-total').textContent = `₹${member.total}`;
+    
+    // Load payment history
+    loadPaymentHistory(memberId);
+    
+    // Show modal
+    document.getElementById('member-modal').classList.add('active');
+}
+
+// Load Payment History
+function loadPaymentHistory(memberId) {
+    const paymentList = document.getElementById('payment-list');
+    paymentList.innerHTML = '';
+    
+    const memberPayments = sampleData.payments.filter(p => p.memberId === memberId);
+    
+    if (memberPayments.length === 0) {
+        paymentList.innerHTML = '<p style="text-align: center; color: #666;">கட்டண வரலாறு இல்லை</p>';
+        return;
+    }
+    
+    memberPayments.forEach(payment => {
+        const paymentItem = document.createElement('div');
+        paymentItem.className = 'payment-item';
+        
+        const date = new Date(payment.date).toLocaleDateString('ta-IN');
+        
+        paymentItem.innerHTML = `
+            <div class="payment-header">
+                <span class="payment-type">${getPaymentTypeText(payment.type)}</span>
+                <span class="payment-amount">₹${payment.amount}</span>
+            </div>
+            <div class="payment-details">
+                <span><i class="far fa-calendar"></i> ${date}</span>
+                <span>${payment.notes}</span>
+            </div>
+        `;
+        
+        paymentList.appendChild(paymentItem);
+    });
+}
+
+// Get Payment Type Text
+function getPaymentTypeText(type) {
+    const types = {
+        'monthly': 'மாதாந்திர சந்தா',
+        'loan_emi': 'கடன் தவணை',
+        'deposit': 'வைப்பு தொகை'
+    };
+    return types[type] || type;
+}
+
+// Load Monthly Data
+function loadMonthlyData(month) {
+    const tbody = document.getElementById('monthly-data');
+    tbody.innerHTML = '';
+    
+    // In real app, this would fetch data for selected month
+    sampleData.members.forEach(member => {
+        const row = document.createElement('tr');
+        
+        // Random payment status for demo
+        const paid = Math.random() > 0.3;
+        const status = paid ? 'செலுத்தியது' : 'நிலுவை';
+        const statusClass = paid ? 'positive' : 'negative';
+        
+        row.innerHTML = `
+            <td>${member.id}</td>
+            <td>${member.name}</td>
+            <td>₹${member.monthly}</td>
+            <td><span class="${statusClass}">${status}</span></td>
+        `;
+        
+        tbody.appendChild(row);
+    });
+}
+
+// Setup Chart
+function setupChart() {
+    const ctx = document.getElementById('income-chart').getContext('2d');
+    
+    // Sample chart data
+    const months = ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்'];
+    const incomeData = [30000, 35000, 40000, 38000, 42000, 45000];
+    const expenseData = [20000, 22000, 25000, 23000, 28000, 30000];
+    
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: months,
+            datasets: [
+                {
+                    label: 'வருமானம்',
+                    data: incomeData,
+                    borderColor: '#4caf50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    tension: 0.4
+                },
+                {
+                    label: 'செலவு',
+                    data: expenseData,
+                    borderColor: '#ff6b6b',
+                    backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                    tension: 0.4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        font: {
+                            family: 'Noto Sans Tamil'
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '₹' + value;
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Add Payment
+function addPayment() {
+    const form = document.getElementById('payment-form');
+    const formData = {
+        memberId: parseInt(document.getElementById('payment-member').value),
+        type: document.getElementById('payment-type').value,
+        amount: parseFloat(document.getElementById('payment-amount').value),
+        date: document.getElementById('payment-date').value,
+        notes: document.getElementById('payment-notes').value
+    };
+    
+    // Validate
+    if (!formData.memberId || !formData.amount) {
+        alert('தயவு செய்து அனைத்து தேவையான தகவல்களையும் நிரப்பவும்');
+        return;
+    }
+    
+    // Add to sample data (in real app, this would go to backend)
+    const newPayment = {
+        id: sampleData.payments.length + 1,
+        ...formData
+    };
+    sampleData.payments.push(newPayment);
+    
+    // Show success message
+    alert('கட்டணம் வெற்றிகரமாக சேர்க்கப்பட்டது!');
+    
+    // Reset form and close modal
+    form.reset();
+    closeAllModals();
+    
+    // Update UI
+    if (document.getElementById('member-modal').classList.contains('active')) {
+        const currentMemberId = parseInt(document.getElementById('detail-id').textContent);
+        loadPaymentHistory(currentMemberId);
+    }
+}
+
+// Close All Modals
+function closeAllModals() {
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.classList.remove('active');
+    });
+}
+
+// Load Loans
+function loadLoans() {
+    const loansList = document.getElementById('loans-list');
+    loansList.innerHTML = '';
+    
+    sampleData.loans.forEach(loan => {
+        const member = sampleData.members.find(m => m.id === loan.memberId);
+        if (!member) return;
+        
+        const loanCard = document.createElement('div');
+        loanCard.className = 'loan-card';
+        
+        const progress = ((loan.amount - loan.balance) / loan.amount * 100).toFixed(1);
+        
+        loanCard.innerHTML = `
+            <div class="loan-header">
+                <div>
+                    <h4>${member.name}</h4>
+                    <small>கடன் அடையாளம்: ${loan.id}</small>
+                </div>
+                <div class="loan-amount">₹${loan.amount}</div>
+            </div>
+            <div class="loan-details">
+                <div>
+                    <span>வட்டி விகிதம்:</span>
+                    <strong>${loan.interest}%</strong>
+                </div>
+                <div>
+                    <span>காலம்:</span>
+                    <strong>${loan.duration} மாதங்கள்</strong>
+                </div>
+                <div>
+                    <span>நிலுவை:</span>
+                    <strong>₹${loan.balance}</strong>
+                </div>
+                <div>
+                    <span>தவணை:</span>
+                    <strong>${loan.due}</strong>
+                </div>
+            </div>
+            <div class="loan-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${progress}%"></div>
+                </div>
+                <div class="progress-text">${progress}% முடிவுற்றது</div>
+            </div>
+            <div class="loan-status ${loan.status === 'active' ? 'status-active' : 'status-completed'}">
+                ${loan.status === 'active' ? 'செயலில்' : 'முடிந்தது'}
+            </div>
+        `;
+        
+        loansList.appendChild(loanCard);
+    });
+}
+
+// Initialize Service Worker for PWA
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').then(registration => {
+            console.log('ServiceWorker registered: ', registration);
+        }).catch(registrationError => {
+            console.log('ServiceWorker registration failed: ', registrationError);
+        });
+    });
+}
+
+// Add to Home Screen Prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    
+    // Show install button (you can add this in your UI)
+    setTimeout(() => {
+        if (deferredPrompt) {
+            showInstallPromotion();
+        }
+    }, 3000);
+});
+
+function showInstallPromotion() {
+    const installBtn = document.createElement('button');
+    installBtn.className = 'install-btn';
+    installBtn.innerHTML = '<i class="fas fa-download"></i> பயன்பாட்டை நிறுவு';
+    installBtn.style.cssText = `
+        position: fixed;
+        bottom: 80px;
+        right: 20px;
+        background: linear-gradient(135deg, #4e54c8, #8f94fb);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        z-index: 1000;
+        font-family: 'Noto Sans Tamil';
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    `;
+    
+    installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`User response to the install prompt: ${outcome}`);
+        deferredPrompt = null;
+        installBtn.remove();
+    });
+    
+    document.body.appendChild(installBtn);
+    
+    // Auto hide after 10 seconds
+    setTimeout(() => {
+        if (installBtn.parentNode) {
+            installBtn.remove();
+        }
+    }, 10000);
+}
+
+// Update stats on load
+function updateStats() {
+    const totalDeposit = sampleData.members.reduce((sum, m) => sum + m.deposit, 0);
+    const activeLoans = sampleData.loans.filter(l => l.status === 'active').length;
+    
+    document.getElementById('total-deposit').textContent = formatCurrency(totalDeposit);
+    document.getElementById('active-loans').textContent = activeLoans;
+}
+
+function formatCurrency(amount) {
+    return new Intl.NumberFormat('en-IN', {
+        maximumFractionDigits: 0
+    }).format(amount);
+}
+
+// Call this on load
+updateStats();
+{
+  "name": "அறம் நண்பர்கள் குழு",
+  "short_name": "அறம் குழு",
+  "description": "நிதி மேலாண்மை மொபைல் பயன்பாடு",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#4e54c8",
+  "theme_color": "#4e54c8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "lang": "ta",
+  "dir": "rtl"
+}
+const CACHE_NAME = 'aram-group-v1';
+const urlsToCache = [
+  '/',
+  '/index.html',
+  '/style.css',
+  '/app.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
+  'https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap',
+  'https://cdn.jsdelivr.net/npm/chart.js'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(urlsToCache))
+  );
+});
+
+self.addEventListener('fetch', event => {
+  event.respondWith(
+    caches.match(event.request)
+      .then(response => {
+        if (response) {
+          return response;
+        }
+        return fetch(event.request);
+      })
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(cacheNames => {
+      return Promise.all(
+        cacheNames.map(cacheName => {
+          if (cacheName !== CACHE_NAME) {
+            return caches.delete(cacheName);
+          }
+        })
+      );
+    })
+  );
+});
